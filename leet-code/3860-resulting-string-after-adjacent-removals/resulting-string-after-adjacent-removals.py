@@ -12,11 +12,9 @@ class Solution:
                     stack.pop()
                 else:
                     stack.append(ch)
-        while stack:
-            e = stack.pop()
-            ans = e + ans
 
-        return ans
+        return "".join(stack)
+        
 
 
             
