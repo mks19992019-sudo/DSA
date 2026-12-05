@@ -4,14 +4,10 @@ class Solution:
         stack =[]
 
         for ch in s:
-            if len(stack)==0:
-                stack.append(ch)
+            if stack and abs(ord(stack[-1])-ord(ch)) in (1,25):
+                stack.pop()
             else:
-                peek = stack[-1]
-                if ord(peek) == ord(ch)-1 or ord(peek) ==ord(ch)+1 or ord(peek) == ord(ch)+25 or ord(peek)+25 ==ord(ch):
-                    stack.pop()
-                else:
-                    stack.append(ch)
+                stack.append(ch)
 
         return "".join(stack)
         
